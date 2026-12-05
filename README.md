@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 \# LinguaFlowAI
 
 
@@ -267,3 +268,7 @@ Core real-time transcription, backend APIs, and PostgreSQL persistence have been
 
 This project is licensed under the MIT License.
 
+=======
+# LinguaFlowAI
+Real-Time Multilingual AI Transcription using Gemini Live API, Generative AI, NLP, Deep Learning-based Speech Recognition, FastAPI, WebSockets, and PostgreSQL.
+>>>>>>> 79af24d73edf2a0b4f909e805cfcb186b164b889
