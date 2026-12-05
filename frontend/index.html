@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinguaFlow | AI Transcription</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080d1a;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 65px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #8b7cff;
+        }
+
+        .nav-status {
+            font-size: 13px;
+            color: #a5b4fc;
+            background: #171c35;
+            padding: 10px 16px;
+            border-radius: 30px;
+            border: 1px solid #30365a;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: #171b36;
+            color: #a99cff;
+            font-size: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #34305f;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #8b7cff, #39c6f4);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #929bb2;
+            margin-top: 18px;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Main recording card */
+        .main-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 38px;
+            background: linear-gradient(145deg, #151c32, #101629);
+            border: 1px solid #293451;
+            border-radius: 22px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .card-heading h2 {
+            font-size: 18px;
+        }
+
+        .record-status {
+            color: #a5afc5;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #64748b;
+        }
+
+        .recording .status-dot {
+            background: #22c55e;
+            box-shadow: 0 0 12px #22c55e;
+        }
+
+        /* Microphone area */
+        .mic-area {
+            text-align: center;
+            padding: 15px 0 30px;
+        }
+
+        .mic-button {
+            width: 95px;
+            height: 95px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7865ff, #4e9bff);
+            color: white;
+            font-size: 34px;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(117, 103, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .mic-button:hover:not(:disabled) {
+            transform: scale(1.08);
+            box-shadow: 0 0 55px rgba(117, 103, 255, 0.5);
+        }
+
+        .mic-button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .mic-area h3 {
+            margin-top: 22px;
+            font-size: 17px;
+        }
+
+        .mic-area p {
+            color: #929bb2;
+            font-size: 13px;
+            margin-top: 9px;
+        }
+
+        /* Waveform */
+        .waveform {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            height: 45px;
+            margin-top: 20px;
+        }
+
+        .waveform span {
+            width: 4px;
+            height: 8px;
+            border-radius: 10px;
+            background: #8b7cff;
+        }
+
+        .recording .waveform span {
+            animation: wave 0.7s ease-in-out infinite alternate;
+        }
+
+        .waveform span:nth-child(2n) {
+            animation-delay: 0.2s;
+        }
+
+        .waveform span:nth-child(3n) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes wave {
+            from { height: 8px; }
+            to { height: 35px; }
+        }
+
+        /* Buttons */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .control-btn {
+            padding: 12px 25px;
+            border-radius: 9px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #startBtn {
+            background: #7865ff;
+            color: white;
+        }
+
+        #stopBtn {
+            background: #29334a;
+            color: #dbe4f4;
+        }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Transcription area */
+        .transcript-section {
+            margin-top: 35px;
+            padding-top: 28px;
+            border-top: 1px solid #293451;
+        }
+
+        .transcript-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .transcript-heading h3 {
+            font-size: 16px;
+        }
+
+        .live-label {
+            font-size: 11px;
+            color: #a99cff;
+            background: #272044;
+            padding: 6px 11px;
+            border-radius: 20px;
+        }
+
+        #transcript {
+            min-height: 130px;
+            padding: 22px;
+            background: #0b1223;
+            border: 1px solid #27334c;
+            border-radius: 12px;
+            color: #dbe4f4;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .placeholder {
+            color: #64748b;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .navbar {
+                margin-bottom: 45px;
+            }
+
+            .main-card {
+                padding: 22px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .card-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav class="navbar">
+            <div class="logo">Lingua<span>Flow.</span></div>
+            <div class="nav-status">✦ AI Powered Transcription</div>
+        </nav>
+
+        <header class="hero">
+            <div class="tag">REAL-TIME MULTILINGUAL AI</div>
+
+            <h1>Every voice.<br><span>Every language.</span></h1>
+
+            <p>
+                Transform your speech into text instantly.
+                Speak naturally and let AI do the work.
+            </p>
+        </header>
+
+        <main class="main-card" id="mainCard">
+
+            <div class="card-heading">
+                <h2>Speech Recognition</h2>
+
+                <div class="record-status" id="micStatus">
+                    <span class="status-dot"></span>
+                    Ready to record
+                </div>
+            </div>
+
+            <section class="mic-area">
+
+                <button class="mic-button" id="micIcon" disabled>
+                    🎙
+                </button>
+
+                <h3 id="micTitle">Start your conversation</h3>
+
+                <p id="micDescription">
+                    Click Start Recording to begin
+                </p>
+
+                <div class="waveform" id="waveform">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn" id="startBtn">
+                        ▶ Start Recording
+                    </button>
+
+                    <button class="control-btn" id="stopBtn" disabled>
+                        ■ Stop Recording
+                    </button>
+                </div>
+
+            </section>
+
+            <section class="transcript-section">
+
+                <div class="transcript-heading">
+                    <h3>Live Transcription</h3>
+                    <span class="live-label">LIVE TEXT</span>
+                </div>
+
+                <div id="transcript">
+                    <span class="placeholder">
+                        Your transcribed speech will appear here...
+                    </span>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            LinguaFlow AI · Every voice. Every language. Instantly in text.
+        </footer>
+
+    </div>
+
+    <script>
+      
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const transcriptBox = document.getElementById("transcript");
+const mainCard = document.getElementById("mainCard");
+const micStatus = document.getElementById("micStatus");
+const micTitle = document.getElementById("micTitle");
+const micDescription = document.getElementById("micDescription");
+
+let microphoneStream = null;
+let websocket = null;
+let audioContext = null;
+let audioSource = null;
+let processor = null;
+
+let finalTranscript = "";
+let interimTranscript = "";
+
+
+// Convert browser audio into 16-bit PCM at 16 kHz.
+function convertToPCM(input, inputRate) {
+
+    const outputRate = 16000;
+    const ratio = inputRate / outputRate;
+    const outputLength = Math.floor(input.length / ratio);
+
+    const pcmData = new Int16Array(outputLength);
+
+    for (let i = 0; i < outputLength; i++) {
+
+        const start = Math.floor(i * ratio);
+
+        const end = Math.min(
+            Math.floor((i + 1) * ratio),
+            input.length
+        );
+
+        let sum = 0;
+
+        for (let j = start; j < end; j++) {
+            sum += input[j];
+        }
+
+        const sample = end > start ? sum / (end - start) : 0;
+
+        const clamped = Math.max(-1, Math.min(1, sample));
+
+        pcmData[i] = clamped < 0
+            ? clamped * 32768
+            : clamped * 32767;
+    }
+
+    return pcmData;
+}
+
+
+// Start microphone capture and WebSocket streaming.
+startBtn.addEventListener("click", async () => {
+
+    try {
+
+        // Reset transcript for a new recording.
+        finalTranscript = "";
+        interimTranscript = "";
+
+        transcriptBox.textContent = "Listening...";
+
+        microphoneStream =
+            await navigator.mediaDevices.getUserMedia({
+                audio: {
+                    channelCount: 1,
+                    echoCancellation: true,
+                    noiseSuppression: true
+                }
+            });
+
+        websocket = new WebSocket(
+            "ws://127.0.0.1:8000/ws/transcribe"
+        );
+
+        websocket.binaryType = "arraybuffer";
+
+
+        // Handle successful WebSocket connection.
+        websocket.onopen = async () => {
+
+            console.log("Connected to FastAPI WebSocket!");
+
+            audioContext = new AudioContext();
+
+            await audioContext.resume();
+
+            audioSource =
+                audioContext.createMediaStreamSource(microphoneStream);
+
+            processor = audioContext.createScriptProcessor(
+                4096, 1, 1
+            );
+
+            processor.onaudioprocess = (event) => {
+
+                if (websocket.readyState !== WebSocket.OPEN) {
+                    return;
+                }
+
+                const input =
+                    event.inputBuffer.getChannelData(0);
+
+                const pcmData = convertToPCM(
+                    input,
+                    audioContext.sampleRate
+                );
+
+                if (pcmData.length > 0) {
+                    websocket.send(pcmData.buffer);
+                }
+            };
+
+            audioSource.connect(processor);
+
+            processor.connect(audioContext.destination);
+
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+
+            mainCard.classList.add("recording");
+
+            micStatus.innerHTML =
+                '<span class="status-dot"></span> Microphone active';
+
+            micTitle.textContent = "Listening to your voice...";
+
+            micDescription.textContent =
+                "Your speech is being streamed to Gemini Live.";
+
+            console.log("Live audio streaming started!");
+        };
+
+
+        // Receive and display interim and final transcripts.
+        websocket.onmessage = (event) => {
+
+            try {
+
+                const transcript = JSON.parse(event.data);
+
+                console.log("TRANSCRIPTION TYPE:", transcript.type);
+                console.log("TRANSCRIPTION TEXT:", transcript.text);
+
+                if (
+                    typeof transcript.text !== "string" ||
+                    !transcript.text.trim()
+                ) {
+                    return;
+                }
+
+                if (transcript.type === "interim") {
+
+                    interimTranscript = transcript.text;
+
+                    transcriptBox.textContent =
+                        finalTranscript + interimTranscript;
+                }
+
+                if (transcript.type === "final") {
+
+                    finalTranscript += transcript.text.trim() + " ";
+
+                    interimTranscript = "";
+
+                    transcriptBox.textContent =
+                        finalTranscript.trim();
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Unable to read transcription message:",
+                    error
+                );
+            }
+        };
+
+
+        // Handle WebSocket errors.
+        websocket.onerror = (error) => {
+
+            console.error("WebSocket error:", error);
+
+            micDescription.textContent =
+                "Connection error. Check that the backend is running.";
+        };
+
+
+        // Handle WebSocket closure.
+        websocket.onclose = () => {
+
+            console.log("WebSocket connection closed!");
+
+            if (finalTranscript.trim()) {
+                transcriptBox.textContent = finalTranscript.trim();
+            }
+        };
+
+    } catch (error) {
+
+        console.error("Microphone error:", error);
+
+        alert("Unable to start microphone. Check permissions.");
+
+        if (microphoneStream) {
+
+            microphoneStream.getTracks().forEach(
+                track => track.stop()
+            );
+
+            microphoneStream = null;
+        }
+
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    }
+});
+
+
+// Stop microphone and signal the end of audio.
+stopBtn.addEventListener("click", async () => {
+
+    // Stop generating new audio chunks.
+    if (processor) {
+
+        processor.disconnect();
+        processor.onaudioprocess = null;
+        processor = null;
+    }
+
+    if (audioSource) {
+
+        audioSource.disconnect();
+        audioSource = null;
+    }
+
+    if (microphoneStream) {
+
+        microphoneStream.getTracks().forEach(
+            track => track.stop()
+        );
+
+        microphoneStream = null;
+    }
+
+    if (audioContext) {
+
+        await audioContext.close();
+        audioContext = null;
+    }
+
+
+    // Tell FastAPI that audio input has ended.
+    if (websocket && websocket.readyState === WebSocket.OPEN) {
+
+        websocket.send(JSON.stringify({
+            type: "end_of_audio"
+        }));
+    }
+
+    startBtn.disabled = false;
+    stopBtn.disabled = true;
+
+    mainCard.classList.remove("recording");
+
+    micStatus.innerHTML =
+        '<span class="status-dot"></span> Ready to record';
+
+    micTitle.textContent = "Start your conversation";
+
+    micDescription.textContent =
+        "Click Start Recording to begin";
+
+    console.log("Microphone stopped!");
+});
+    </script>
+
+</body>
+</html>
