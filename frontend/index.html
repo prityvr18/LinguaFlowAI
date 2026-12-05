@@ -485,7 +485,7 @@ startBtn.addEventListener("click", async () => {
             });
 
         websocket = new WebSocket(
-            "ws://127.0.0.1:8000/ws/transcribe"
+            "wss://linguaflowai.onrender.com/ws/transcribe"
         );
 
         websocket.binaryType = "arraybuffer";
