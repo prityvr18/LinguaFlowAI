@@ -1,13 +1,12 @@
-<<<<<<< HEAD
-\# LinguaFlowAI
+﻿# LinguaFlowAI
 
 
 
-\### Real-Time Multilingual AI Transcription
+### Real-Time Multilingual AI Transcription
 
 
 
-\*\*Every voice. Every language. Instantly in text.\*\*
+**Every voice. Every language. Instantly in text.**
 
 
 
@@ -15,27 +14,27 @@ LinguaFlowAI is a Generative AI-powered application that converts live speech in
 
 
 
-\## Key Features
+## Key Features
 
 
 
-\- Real-time speech-to-text transcription.
+- Real-time speech-to-text transcription.
 
-\- Multilingual speech recognition.
+- Multilingual speech recognition.
 
-\- Live audio streaming using WebSockets.
+- Live audio streaming using WebSockets.
 
-\- Gemini Live API integration.
+- Gemini Live API integration.
 
-\- Automatic transcript storage in PostgreSQL.
+- Automatic transcript storage in PostgreSQL.
 
-\- Transcript history retrieval.
+- Transcript history retrieval.
 
-\- CRUD operations to create, read, update, and delete transcripts.
+- CRUD operations to create, read, update, and delete transcripts.
 
 
 
-\## Technology Stack
+## Technology Stack
 
 
 
@@ -63,74 +62,74 @@ LinguaFlowAI is a Generative AI-powered application that converts live speech in
 
 
 
-\## System Architecture
+## System Architecture
 
 
 
-1\. The user provides live audio through the frontend microphone.
+1. The user provides live audio through the frontend microphone.
 
-2\. The frontend streams audio to the FastAPI backend through WebSockets.
+2. The frontend streams audio to the FastAPI backend through WebSockets.
 
-3\. The backend communicates with the Gemini Live API.
+3. The backend communicates with the Gemini Live API.
 
-4\. Gemini processes the audio and returns transcription results.
+4. Gemini processes the audio and returns transcription results.
 
-5\. The frontend displays the transcription.
+5. The frontend displays the transcription.
 
-6\. Completed transcripts are automatically saved in PostgreSQL.
+6. Completed transcripts are automatically saved in PostgreSQL.
 
-7\. Users can retrieve and manage transcript records through CRUD APIs.
+7. Users can retrieve and manage transcript records through CRUD APIs.
 
 
 
-\## Project Structure
+## Project Structure
 
 
 
 ```text
 
 LinguaFlowAI/
-│
-├── backend/
-│   ├── app/
-│   │   ├── models/
-│   │   │   └── transcript.py
-│   │   ├── routes/
-│   │   │   └── transcripts.py
-│   │   ├── schemas/
-│   │   │   └── transcript.py
-│   │   ├── services/
-│   │   │   └── transcription_service.py
-│   │   ├── config.py
-│   │   ├── database.py
-│   │   ├── dependencies.py
-│   │   └── main.py
-│   │
-│   ├── convert_audio.py
-│   ├── create_tables.py
-│   └── requirements.txt
-│
-├── frontend/
-│   └── index.html
-│
-├── .gitignore
-├── LICENSE
-└── README.md
+â”‚
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â”‚   â””â”€â”€ transcript.py
+â”‚   â”‚   â”œâ”€â”€ routes/
+â”‚   â”‚   â”‚   â””â”€â”€ transcripts.py
+â”‚   â”‚   â”œâ”€â”€ schemas/
+â”‚   â”‚   â”‚   â””â”€â”€ transcript.py
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”‚   â””â”€â”€ transcription_service.py
+â”‚   â”‚   â”œâ”€â”€ config.py
+â”‚   â”‚   â”œâ”€â”€ database.py
+â”‚   â”‚   â”œâ”€â”€ dependencies.py
+â”‚   â”‚   â””â”€â”€ main.py
+â”‚   â”‚
+â”‚   â”œâ”€â”€ convert_audio.py
+â”‚   â”œâ”€â”€ create_tables.py
+â”‚   â””â”€â”€ requirements.txt
+â”‚
+â”œâ”€â”€ frontend/
+â”‚   â””â”€â”€ index.html
+â”‚
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ LICENSE
+â””â”€â”€ README.md
 ```
 
 
 
-\## Installation and Setup
+## Installation and Setup
 
 
 
-\### 1. Clone the repository
+### 1. Clone the repository
 
 
 
 ```bash
 
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
+git clone YOUR_GITHUB_REPOSITORY_URL
 
 cd LinguaFlowAI
 
@@ -138,7 +137,7 @@ cd LinguaFlowAI
 
 
 
-\### 2. Create and activate a virtual environment
+### 2. Create and activate a virtual environment
 
 
 
@@ -164,7 +163,7 @@ Windows PowerShell:
 
 
 
-\### 3. Install dependencies
+### 3. Install dependencies
 
 
 
@@ -176,7 +175,7 @@ pip install -r requirements.txt
 
 
 
-\### 4. Configure environment variables
+### 4. Configure environment variables
 
 
 
@@ -186,9 +185,9 @@ Create a `.env` file inside the backend directory:
 
 ```env
 
-GEMINI\_API\_KEY=your\_gemini\_api\_key
+GEMINI_API_KEY=your_gemini_api_key
 
-DATABASE\_URL=your\_postgresql\_connection\_string
+DATABASE_URL=your_postgresql_connection_string
 
 ```
 
@@ -198,7 +197,7 @@ Never commit your `.env` file or expose API keys and database credentials.
 
 
 
-\### 5. Run the application
+### 5. Run the application
 
 
 
@@ -230,7 +229,7 @@ Open the frontend by serving the `frontend` directory locally or through the con
 
 
 
-\## Database
+## Database
 
 
 
@@ -242,19 +241,19 @@ Implemented database operations:
 
 
 
-\- Create transcripts.
+- Create transcripts.
 
-\- Retrieve individual transcripts.
+- Retrieve individual transcripts.
 
-\- Retrieve transcript history.
+- Retrieve transcript history.
 
-\- Update transcripts.
+- Update transcripts.
 
-\- Delete transcripts.
+- Delete transcripts.
 
 
 
-\## Project Status
+## Project Status
 
 
 
@@ -262,13 +261,10 @@ Core real-time transcription, backend APIs, and PostgreSQL persistence have been
 
 
 
-\## License
+## License
 
 
 
 This project is licensed under the MIT License.
 
-=======
-# LinguaFlowAI
-Real-Time Multilingual AI Transcription using Gemini Live API, Generative AI, NLP, Deep Learning-based Speech Recognition, FastAPI, WebSockets, and PostgreSQL.
->>>>>>> 79af24d73edf2a0b4f909e805cfcb186b164b889
+
