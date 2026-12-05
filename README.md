@@ -88,33 +88,40 @@ LinguaFlowAI is a Generative AI-powered application that converts live speech in
 
 ```text
 
+## Project Structure
+
+```text
 LinguaFlowAI/
-â”‚
-â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ app/
-â”‚   â”‚   â”œâ”€â”€ models/
-â”‚   â”‚   â”‚   â””â”€â”€ transcript.py
-â”‚   â”‚   â”œâ”€â”€ routes/
-â”‚   â”‚   â”‚   â””â”€â”€ transcripts.py
-â”‚   â”‚   â”œâ”€â”€ schemas/
-â”‚   â”‚   â”‚   â””â”€â”€ transcript.py
-â”‚   â”‚   â”œâ”€â”€ services/
-â”‚   â”‚   â”‚   â””â”€â”€ transcription_service.py
-â”‚   â”‚   â”œâ”€â”€ config.py
-â”‚   â”‚   â”œâ”€â”€ database.py
-â”‚   â”‚   â”œâ”€â”€ dependencies.py
-â”‚   â”‚   â””â”€â”€ main.py
-â”‚   â”‚
-â”‚   â”œâ”€â”€ convert_audio.py
-â”‚   â”œâ”€â”€ create_tables.py
-â”‚   â””â”€â”€ requirements.txt
-â”‚
-â”œâ”€â”€ frontend/
-â”‚   â””â”€â”€ index.html
-â”‚
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ LICENSE
-â””â”€â”€ README.md
+|
+|-- backend/
+|   |-- app/
+|   |   |-- models/
+|   |   |   |-- transcript.py
+|   |   |
+|   |   |-- routes/
+|   |   |   |-- transcripts.py
+|   |   |
+|   |   |-- schemas/
+|   |   |   |-- transcript.py
+|   |   |
+|   |   |-- services/
+|   |   |   |-- transcription_service.py
+|   |   |
+|   |   |-- config.py
+|   |   |-- database.py
+|   |   |-- dependencies.py
+|   |   |-- main.py
+|   |
+|   |-- convert_audio.py
+|   |-- create_tables.py
+|   |-- requirements.txt
+|
+|-- frontend/
+|   |-- index.html
+|
+|-- .gitignore
+|-- LICENSE
+|-- README.md
 ```
 
 
