@@ -264,7 +264,24 @@ Implemented database operations:
 
 
 
-Core real-time transcription, backend APIs, and PostgreSQL persistence have been implemented. GitHub setup and deployment are in progress.
+LinguaFlowAI is successfully deployed and operational.
+
+### Live Demo
+
+- **Frontend:** https://linguaflow-frontend.onrender.com
+- **Backend:** https://linguaflowai.onrender.com
+- **API Documentation:** https://linguaflowai.onrender.com/docs
+
+### Completed Features
+
+- Real-time multilingual transcription
+- Gemini Live API integration
+- FastAPI backend and REST CRUD APIs
+- Neon PostgreSQL persistence
+- Automatic transcript saving
+- Transcription history
+- English and Hindi transcription tested
+- Frontend and backend deployed on Render
 
 
 
@@ -273,5 +290,6 @@ Core real-time transcription, backend APIs, and PostgreSQL persistence have been
 
 
 This project is licensed under the MIT License.
+
 
 
