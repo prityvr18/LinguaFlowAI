@@ -71,7 +71,7 @@ async def transcribe_audio(websocket: WebSocket):
     # Accept the frontend WebSocket connection.
     await websocket.accept()
 
-    print("WebSocket client connected!")
+    print("WebSocket client connected!", flush=True)
 
     # Keep references to both asynchronous tasks.
     audio_task = None
@@ -82,7 +82,7 @@ async def transcribe_audio(websocket: WebSocket):
         # Establish a connection with Gemini Live.
         async with gemini_live_session() as session:
 
-            print("Gemini Live session connected!")
+            print("Gemini Live session connected!", flush=True)
 
             # Track whether at least one final transcript was received.
             final_received = asyncio.Event()
